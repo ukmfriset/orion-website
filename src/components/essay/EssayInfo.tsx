@@ -46,6 +46,7 @@ export default function EssayInfo({ data }: EssayInfoProps) {
 
   return (
     <section className="relative z-10 px-6 py-24">
+      <h2 className="sr-only">Informasi kompetisi esai</h2>
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-3">
 

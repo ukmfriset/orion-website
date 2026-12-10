@@ -65,6 +65,7 @@ export default function Footer({
   return (
     <footer className="orion-compact-footer">
       <div className="orion-footer-inner">
+        <h2 className="sr-only">Informasi dan tautan ORION</h2>
         <div className="orion-footer-grid">
           <div className="orion-footer-brand">
           <a
@@ -83,7 +84,7 @@ export default function Footer({
           <p>ORION (On Birthday RISET Goes On) merupakan acara tahunan peringatan HUT UKM-F RISET yang mewadahi kolaborasi, inovasi, dan pengembangan potensi generasi muda melalui kegiatan akademik dan nonakademik.</p>
           </div>
           <div className="orion-footer-group">
-            <h4>Kontak</h4>
+            <h3>Kontak</h3>
             <a href="https://wa.me/6285161153723" target="_blank" rel="noopener noreferrer">
               <FaWhatsapp aria-hidden="true" /> +62 851-6115-3723
             </a>
@@ -92,7 +93,7 @@ export default function Footer({
             </a>
           </div>
           <div className="orion-footer-group">
-            <h4>Sekretariat</h4>
+            <h3>Sekretariat</h3>
             <p>
               Sekretariat Bersama FISIB UTM
               <br />
@@ -102,7 +103,7 @@ export default function Footer({
             </p>
           </div>
           <div className="orion-footer-group orion-footer-programs">
-            <h4>Program ORION</h4>
+            <h3>Program ORION</h3>
             {programLinks.map((item) => (
               <a key={item.href} href={item.href}>
                 {item.label}
@@ -110,7 +111,7 @@ export default function Footer({
             ))}
           </div>
           <div className="orion-footer-group">
-            <h4>Media Sosial</h4>
+            <h3>Media Sosial</h3>
             <div className="orion-footer-social">
               {socialLinks.map(({ icon: Icon, label, href }) => (
                 <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>

@@ -241,7 +241,7 @@ body.orion-body { margin:0; font-family:var(--font-noto-sans), "Noto Sans", sans
 .orion-footer-logo { display:flex; align-items:flex-start; justify-content:flex-start; }
 .orion-public .orion-footer-logo img { width:150px; max-width:100%; height:auto; }
 .orion-footer-group { min-width:0; display:grid; gap:8px; font-size:.83rem; color:#d3dbed; line-height:1.6; align-content:start; }
-.orion-public .orion-footer-group h4 { margin:0 0 3px; font-size:.95rem; }
+.orion-public .orion-footer-group h3 { margin:0 0 3px; font-size:.95rem; line-height:inherit; }
 .orion-footer-group > a { display:flex; align-items:center; gap:8px; overflow-wrap:anywhere; }
 .orion-footer-group > a svg { flex-shrink:0; }
 .orion-footer-programs a { color:#dfe7f5; }

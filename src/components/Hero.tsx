@@ -5,6 +5,7 @@ type HeroProps = { version?: string; taglineLine1?: string; taglineLine2?: strin
 export default function Hero({ version = "6.0", taglineLine1 = "Let's Collaborate and", taglineLine2 = "Shine Brighter" }: HeroProps) {
   return (
     <section className="orion-hero orion-campus-hero" aria-labelledby="orion-title">
+      <link rel="preload" as="image" href="/images/illustrations/orion-campus.svg" fetchPriority="high" />
       <div className="campus-sky" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice" focusable="false">
           {Array.from({ length: 65 }, (_, i) => <circle key={i} cx={(i * 137 + 19) % 1440} cy={(i * 71 + 11) % 320} r={i % 5 === 0 ? 2 : 1} fill="#fff" opacity=".8" />)}

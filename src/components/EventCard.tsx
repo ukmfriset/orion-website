@@ -10,7 +10,7 @@ export default function EventCard({ icon, category, title, description, href = "
   return (
     <Link href={href} className={`orion-event-card event-${theme}`}>
       <div className="event-art">
-        {art ? <><Image src={art.image} alt="" fill sizes="(max-width: 768px) 90vw, 33vw" className="object-cover object-center" /><span className="event-icon"><art.Icon size={25} aria-hidden="true" /></span></> : <span className="event-icon" aria-hidden="true">{icon}</span>}
+        {art ? <><Image src={art.image} alt="" fill sizes="(min-width: 83rem) 405px, (min-width: 64rem) calc(33.333vw - 2.333rem), calc(100vw - 3rem)" className="object-cover object-center" /><span className="event-icon"><art.Icon size={25} aria-hidden="true" /></span></> : <span className="event-icon" aria-hidden="true">{icon}</span>}
       </div>
       <div className="event-content"><span className="event-category">{category}</span><h3>{title}</h3><p>{description}</p><span className="event-link">Lihat detail <ArrowUpRight size={18} aria-hidden="true" /></span></div>
     </Link>

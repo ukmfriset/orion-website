@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run build",
     "audit:deps": "npm audit --audit-level=high"
@@ -59,6 +59,8 @@
     }
   },
   "engines": {
-    "node": "26.x"
-  }
+    "node": "26.x",
+    "npm": "11.x"
+  },
+  "packageManager": "npm@11.20.0"
 }

@@ -46,7 +46,10 @@ test('Sanity Studio is mounted at admin and legacy studio paths redirect', () =>
   assert.ok(!existsSync('src/app/studio/[[...tool]]/page.tsx'));
   assert.match(readFileSync('sanity.config.ts', 'utf8'), /basePath: ['"]\/admin['"]/);
   const config = readFileSync('next.config.ts', 'utf8');
-  assert.ok(config.includes('source: "/studio/:path*", destination: "/admin/:path*", permanent: true'));
+  assert.match(
+  config,
+  /source:\s*["']\/studio\/:path\*["']\s*,\s*destination:\s*["']\/admin\/:path\*["']\s*,\s*permanent:\s*true/
+)
   assert.ok(readFileSync('src/components/ScrollToTop.tsx', 'utf8').includes('pathname.startsWith("/admin/")'));
 });
 test('home and essay use the same Sanity judges query and component', () => {

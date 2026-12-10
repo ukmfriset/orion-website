@@ -5,4 +5,3 @@ export function eventLink(value) {
   if (/^#[a-z][\w-]*$/i.test(link) || /^\/(?!\/)[^\s]*$/.test(link)) return link;
   try { const url = new URL(link); return ["https:", "http:"].includes(url.protocol) ? link : undefined; } catch { return undefined; }
 }
-

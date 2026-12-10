@@ -13,16 +13,15 @@ import Winners from "@/components/Winners";
 import Sponsors from "@/components/Sponsors";
 import Footer from "@/components/Footer";
 import { client } from "@/sanity/lib/client";
+import { getSiteSettings } from "@/lib/site-settings";
+import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
 export const revalidate = 60;
 
-async function getSiteSettings() {
-  return await client.fetch(`*[_type == "siteSettings"][0]{
-    version,
-    taglineLine1,
-    taglineLine2,
-    copyrightYear
-  }`);
+export async function generateMetadata() {
+  const settings = await getSiteSettings();
+  return pageMetadata("home", settings?.version);
 }
 
 async function getEvents() {
@@ -68,6 +67,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd route="home" version={settings?.version} />
       <Navbar version={settings?.version ?? "6.0"} />
 
       <main id="main-content" tabIndex={-1} className="orion-public orion-home">

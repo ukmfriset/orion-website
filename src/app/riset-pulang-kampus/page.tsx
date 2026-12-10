@@ -13,11 +13,13 @@ import RPKContact from "@/components/rpk/RPKContact";
 import RPKCTA from "@/components/rpk/RPKCTA";
 import Footer from "@/components/Footer";
 import { client } from "@/sanity/lib/client";
+import { getSiteSettings } from "@/lib/site-settings";
+import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
-async function getSiteSettings() {
-  return await client.fetch(`*[_type == "siteSettings"][0]{
-    version, taglineLine1, taglineLine2, copyrightYear
-  }`);
+export async function generateMetadata() {
+  const settings = await getSiteSettings();
+  return pageMetadata("rpk", settings?.version);
 }
 
 async function getRPKPage() {
@@ -41,6 +43,7 @@ export default async function RPKPage() {
 
   return (
     <>
+      <JsonLd route="rpk" version={settings?.version} />
       <ProgramNavbar theme="rpk" version={settings?.version ?? "6.0"} ctaLink={rpk?.hero?.registrationLink} />
       <main id="main-content" tabIndex={-1} className="orion-public orion-rpk">
         <RPKHero data={rpk} version={settings?.version ?? "6.0"} />

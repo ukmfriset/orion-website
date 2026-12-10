@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Noto_Sans } from "next/font/google";
 import "./globals.css";
-import { client } from "@/sanity/lib/client";
 import ScrollToTop from "@/components/ScrollToTop";
+import { SITE_URL } from "@/lib/seo";
 
 const notoSans = Noto_Sans({
   subsets: ["latin"],
@@ -10,24 +10,10 @@ const notoSans = Noto_Sans({
   display: "swap",
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const settings = await client.fetch(`*[_type == "siteSettings"][0]{
-    version,
-    taglineLine1,
-    taglineLine2
-  }`);
-
-  const version = settings?.version ?? "6.0";
-  const tagline =
-    [settings?.taglineLine1, settings?.taglineLine2]
-      .filter(Boolean)
-      .join(" ") || "Let's Collaborate and Shine Brighter";
-
-  return {
-    title: `ORION ${version}`,
-    description: tagline,
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "ORION – On Birthday RISET Goes On",
+};
 
 export default function RootLayout({
   children,
@@ -36,9 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body
-        className={`${notoSans.variable} orion-body`}
-      >
+      <body className={`${notoSans.variable} orion-body`}>
         {children}
         <ScrollToTop />
       </body>

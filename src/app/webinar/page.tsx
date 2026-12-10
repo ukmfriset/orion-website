@@ -13,11 +13,13 @@ import WebinarContact from "@/components/webinar/WebinarContact";
 import WebinarCTA from "@/components/webinar/WebinarCTA";
 import Footer from "@/components/Footer";
 import { client } from "@/sanity/lib/client";
+import { getSiteSettings } from "@/lib/site-settings";
+import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
-async function getSiteSettings() {
-  return await client.fetch(`*[_type == "siteSettings"][0]{
-    version, taglineLine1, taglineLine2, copyrightYear
-  }`);
+export async function generateMetadata() {
+  const settings = await getSiteSettings();
+  return pageMetadata("webinar", settings?.version);
 }
 
 async function getWebinarPage() {
@@ -41,6 +43,7 @@ export default async function WebinarPage() {
 
   return (
     <>
+      <JsonLd route="webinar" version={settings?.version} />
       <ProgramNavbar
         theme="webinar"
         version={settings?.version ?? "6.0"}

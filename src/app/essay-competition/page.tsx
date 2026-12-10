@@ -15,11 +15,13 @@ import EssayCTA from "@/components/essay/EssayCTA";
 import Footer from "@/components/Footer";
 
 import { client } from "@/sanity/lib/client";
+import { getSiteSettings } from "@/lib/site-settings";
+import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
-async function getSiteSettings() {
-  return await client.fetch(`*[_type == "siteSettings"][0]{
-    version, taglineLine1, taglineLine2, copyrightYear
-  }`);
+export async function generateMetadata() {
+  const settings = await getSiteSettings();
+  return pageMetadata("essay", settings?.version);
 }
 
 async function getEssayPage() {
@@ -44,6 +46,7 @@ export default async function EssayCompetitionPage() {
 
   return (
     <>
+      <JsonLd route="essay" version={settings?.version} />
       <ProgramNavbar theme="essay" version={settings?.version ?? "6.0"} ctaLink={essay?.hero?.registrationLink} />
       <main id="main-content" tabIndex={-1} className="orion-public orion-essay">
 

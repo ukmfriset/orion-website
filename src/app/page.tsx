@@ -14,6 +14,8 @@ import Sponsors from "@/components/Sponsors";
 import Footer from "@/components/Footer";
 import { client } from "@/sanity/lib/client";
 
+export const revalidate = 60;
+
 async function getSiteSettings() {
   return await client.fetch(`*[_type == "siteSettings"][0]{
     version,

@@ -1,3 +1,4 @@
+import ProgramAction from "@/components/program/ProgramAction";
 type EssayUploadProps = {
   data?: {
     upload?: {
@@ -27,7 +28,7 @@ export default function EssayUpload({ data }: EssayUploadProps) {
       : defaultRequirements;
 
   return (
-    <section className="relative z-10 px-6 py-32">
+    <section id="upload" className="relative z-10 px-6 py-32">
       <div className="mx-auto max-w-7xl">
         <div className="rounded-[40px] border border-cyan-500/20 bg-white/5 p-10 text-center backdrop-blur-xl md:p-16">
           <p className="mb-4 uppercase tracking-[0.3em] text-cyan-400">
@@ -53,14 +54,9 @@ export default function EssayUpload({ data }: EssayUploadProps) {
           </div>
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a
-              href={uploadLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-cyan-500 px-8 py-4 font-bold text-black transition hover:bg-cyan-400"
-            >
+            <ProgramAction href={uploadLink} className="rounded-full bg-cyan-500 px-8 py-4 font-bold text-black transition hover:bg-cyan-400">
               Upload Karya
-            </a>
+            </ProgramAction>
           </div>
         </div>
       </div>

@@ -1,7 +1,9 @@
+import ProgramAction from "@/components/program/ProgramAction";
 import Image from "next/image";
-import { urlFor } from "@/sanity/lib/image";
+import { urlFor, type CmsImage } from "@/sanity/lib/image";
 
 type RPKHeroProps = {
+  version?: string;
   data?: {
     hero?: {
       title?: string;
@@ -11,21 +13,16 @@ type RPKHeroProps = {
       time?: string;
       location?: string;
       registrationLink?: string;
-      poster?: {
-        asset?: any;
-        alt?: string;
-        hotspot?: any;
-        crop?: any;
-      };
+      poster?: CmsImage;
     };
   };
 };
 
-export default function RPKHero({ data }: RPKHeroProps) {
+export default function RPKHero({ data, version = "6.0" }: RPKHeroProps) {
   const hero = data?.hero;
 
   return (
-    <section className="relative overflow-hidden px-6 pb-24 pt-40">
+    <section className="orion-program-hero relative overflow-hidden px-6 pb-24 pt-40">
       <div className="absolute left-0 top-0 h-[700px] w-[700px] rounded-full bg-emerald-500/10 blur-[180px]" />
       <div className="absolute right-0 top-0 h-[700px] w-[700px] rounded-full bg-cyan-500/10 blur-[180px]" />
 
@@ -34,7 +31,7 @@ export default function RPKHero({ data }: RPKHeroProps) {
           {/* LEFT */}
           <div>
             <p className="mb-6 uppercase tracking-[0.35em] text-emerald-400">
-              ORION 6.0 PRESENTS
+              ORION {version} PRESENTS
             </p>
 
             <h1 className="text-6xl font-black leading-tight md:text-8xl">
@@ -67,37 +64,33 @@ export default function RPKHero({ data }: RPKHeroProps) {
             </div>
 
             <div className="mt-10">
-              <a
-                href={hero?.registrationLink ?? "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-8 py-4 font-semibold text-white transition hover:scale-105"
-              >
+              <ProgramAction href={hero?.registrationLink} className="rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-8 py-4 font-semibold text-white transition hover:scale-105">
                 Daftar Sekarang
-              </a>
+              </ProgramAction>
             </div>
           </div>
 
           {/* RIGHT */}
-          <div>
-            <div className="relative overflow-hidden rounded-[40px] border border-emerald-500/20 bg-white/5 p-3 backdrop-blur-xl">
-              <div className="relative h-[650px] overflow-hidden rounded-[30px]">
+          <div className="orion-poster-column">
+            <div className="orion-poster-frame">
                 <Image
                   src={
-                    hero?.poster
+                    hero?.poster?.asset
                       ? urlFor(hero.poster).width(1200).url()
                       : "/images/poster/poster-rpk.webp"
                   }
                   alt={hero?.poster?.alt ?? "Poster Riset Pulang Kampus"}
-                  fill
+                  width={1200}
+                  height={1500}
                   priority
-                  className="object-cover"
+                  className="orion-poster-image"
+                  sizes="(max-width: 1024px) 90vw, 45vw"
                 />
-              </div>
             </div>
           </div>
         </div>
       </div>
+      <div className="program-campus-landscape" aria-hidden="true" />
     </section>
   );
 }

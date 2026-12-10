@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { urlFor } from "@/sanity/lib/image";
+import { urlFor, type CmsImage } from "@/sanity/lib/image";
 
 type Sponsor = {
   name: string;
-  logo: any;
+  logo: CmsImage;
 };
 
 type SponsorsProps = {
@@ -21,7 +21,7 @@ export default function Sponsors({
 }: SponsorsProps) {
   const sponsors =
     sponsorList.length > 0
-      ? sponsorList
+      ? sponsorList.filter(sponsor => sponsor?.logo?.asset)
       : defaultSponsors;
 
   return (
@@ -59,22 +59,14 @@ export default function Sponsors({
                       .url()}
                     alt={sponsor.name}
                     fill
+                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
                     className="object-contain"
                   />
                 </div>
               </div>
             ))
           ) : (
-            [1, 2, 3, 4, 5].map((item) => (
-              <div
-                key={item}
-                className="flex h-32 items-center justify-center rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl"
-              >
-                <span className="text-gray-400">
-                  Logo Sponsor
-                </span>
-              </div>
-            ))
+            <div className="orion-empty col-span-full"><p>Informasi sponsor dan media partner akan diperbarui oleh panitia.</p><a className="underline" href="mailto:halo@ukmfriset.or.id">Hubungi UKM-F RISET</a></div>
           )}
         </div>
       </div>

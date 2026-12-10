@@ -1,3 +1,4 @@
+import ProgramAction from "@/components/program/ProgramAction";
 type RPKCTAProps = {
   data?: {
     cta?: {
@@ -16,8 +17,8 @@ export default function RPKCTA({ data }: RPKCTAProps) {
   const subheading =
     cta?.subheading ??
     "Mari kembali pulang, berbagi cerita, mempererat silaturahmi, dan mengukir kenangan bersama keluarga besar RISET.";
-  const buttonLabel = cta?.buttonLabel ?? "Daftar Sekarang";
-  const buttonLink = cta?.buttonLink ?? "#";
+  const buttonLabel = "Daftar Sekarang";
+  const buttonLink = cta?.buttonLink;
 
   return (
     <section
@@ -39,14 +40,9 @@ export default function RPKCTA({ data }: RPKCTAProps) {
         </p>
 
         <div className="mt-12">
-          <a
-            href={buttonLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-8 py-4 font-semibold text-white transition hover:scale-105"
-          >
+          <ProgramAction href={buttonLink} className="rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-8 py-4 font-semibold text-white transition hover:scale-105">
             {buttonLabel}
-          </a>
+          </ProgramAction>
         </div>
       </div>
     </section>

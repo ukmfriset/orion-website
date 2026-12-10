@@ -10,6 +10,8 @@ export const essayLinks = defineType({
       name: "essayRegistrationLink",
       title: "Link Pendaftaran Essay",
       type: "url",
+      description: "Satu link untuk navbar, hero, dan CTA. Isi URL Google Form lalu Publish. Kosongkan untuk menonaktifkan pendaftaran.",
+      validation: Rule => Rule.uri({ scheme: ["https", "http"] }),
     }),
   ],
 });

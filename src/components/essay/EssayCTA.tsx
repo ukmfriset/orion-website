@@ -1,3 +1,4 @@
+import ProgramAction from "@/components/program/ProgramAction";
 type EssayCTAProps = {
   data?: {
     cta?: {
@@ -16,12 +17,12 @@ export default function EssayCTA({ data }: EssayCTAProps) {
   const subheading =
     cta?.subheading ??
     "Tuangkan gagasan terbaikmu, berikan solusi inovatif untuk Indonesia, dan jadilah bagian dari generasi yang membawa perubahan.";
-  const buttonLabel = cta?.buttonLabel ?? "Daftar Sekarang";
-  const buttonLink = cta?.buttonLink ?? "#payment";
+  const buttonLabel = "Daftar Sekarang";
+  const buttonLink = cta?.buttonLink;
 
   return (
     <section
-      id="upload"
+      id="register"
       className="relative overflow-hidden px-6 py-32"
     >
       <div className="absolute left-0 top-0 h-[600px] w-[600px] rounded-full bg-cyan-500/10 blur-[180px]" />
@@ -39,12 +40,9 @@ export default function EssayCTA({ data }: EssayCTAProps) {
         </p>
 
         <div className="mt-12">
-          <a
-            href={buttonLink}
-            className="rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 px-8 py-4 font-semibold text-white transition hover:scale-105"
-          >
+          <ProgramAction href={buttonLink} className="rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 px-8 py-4 font-semibold text-white transition hover:scale-105">
             {buttonLabel}
-          </a>
+          </ProgramAction>
         </div>
       </div>
     </section>

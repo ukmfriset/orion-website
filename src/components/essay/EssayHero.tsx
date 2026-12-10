@@ -1,7 +1,9 @@
+import ProgramAction from "@/components/program/ProgramAction";
 import Image from "next/image";
-import { urlFor } from "@/sanity/lib/image";
+import { urlFor, type CmsImage } from "@/sanity/lib/image";
 
 type EssayHeroProps = {
+  version?: string;
   data?: {
     hero?: {
       title?: string;
@@ -12,21 +14,16 @@ type EssayHeroProps = {
       category?: string;
       level?: string;
       theme?: string;
-      poster?: {
-        asset?: any;
-        alt?: string;
-        hotspot?: any;
-        crop?: any;
-      };
+      poster?: CmsImage;
     };
   };
 };
 
-export default function EssayHero({ data }: EssayHeroProps) {
+export default function EssayHero({ data, version = "6.0" }: EssayHeroProps) {
   const hero = data?.hero;
 
   return (
-    <section className="relative z-10 overflow-hidden px-6 pb-32 pt-[160px] md:pt-[200px]">
+    <section className="orion-program-hero relative z-10 overflow-hidden px-6 pb-32 pt-[160px] md:pt-[200px]">
       <div className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[180px]" />
       <div className="absolute right-0 bottom-0 h-[500px] w-[500px] rounded-full bg-indigo-500/10 blur-[180px]" />
 
@@ -35,7 +32,7 @@ export default function EssayHero({ data }: EssayHeroProps) {
           {/* LEFT */}
           <div>
             <p className="mb-6 uppercase tracking-[0.4em] text-cyan-400">
-              ORION 6.0 PRESENTS
+              ORION {version} PRESENTS
             </p>
 
             <h1 className="text-5xl font-black leading-none sm:text-6xl md:text-8xl">
@@ -50,32 +47,17 @@ export default function EssayHero({ data }: EssayHeroProps) {
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href={hero?.registrationLink ?? "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 px-8 py-4 font-bold text-white transition hover:scale-105"
-              >
+              <ProgramAction href={hero?.registrationLink} className="rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 px-8 py-4 font-bold text-white transition hover:scale-105">
                 Daftar Sekarang
-              </a>
+              </ProgramAction>
 
-              <a
-                href={hero?.uploadLink ?? "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-white/20 px-8 py-4 transition hover:bg-white/10"
-              >
+              <ProgramAction href={hero?.uploadLink ?? "#"} className="rounded-full border border-white/20 px-8 py-4 transition hover:bg-white/10">
                 Upload Karya
-              </a>
+              </ProgramAction>
 
-              <a
-                href={hero?.guidebookLink ?? "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-white/20 px-8 py-4 transition hover:bg-white/10"
-              >
+              <ProgramAction href={hero?.guidebookLink ?? "#"} className="rounded-full border border-white/20 px-8 py-4 transition hover:bg-white/10">
                 Buku Panduan
-              </a>
+              </ProgramAction>
             </div>
 
             <div className="mt-12 flex flex-wrap gap-8">
@@ -103,25 +85,26 @@ export default function EssayHero({ data }: EssayHeroProps) {
           </div>
 
           {/* RIGHT */}
-          <div>
-            <div className="overflow-hidden rounded-[40px] border border-cyan-500/20 bg-white/5 p-3 backdrop-blur-xl">
-              <div className="relative h-[450px] overflow-hidden rounded-[30px] md:h-[650px]">
+          <div className="orion-poster-column">
+            <div className="orion-poster-frame">
                 <Image
                   src={
-                    hero?.poster
+                    hero?.poster?.asset
                       ? urlFor(hero.poster).width(1200).url()
                       : "/images/poster/poster-essay.webp"
                   }
                   alt={hero?.poster?.alt ?? "Poster Essay Competition"}
-                  fill
+                  width={1200}
+                  height={1500}
                   priority
-                  className="object-cover"
+                  className="orion-poster-image"
+                  sizes="(max-width: 1024px) 90vw, 45vw"
                 />
-              </div>
             </div>
           </div>
         </div>
       </div>
+      <div className="program-campus-landscape" aria-hidden="true" />
     </section>
   );
 }

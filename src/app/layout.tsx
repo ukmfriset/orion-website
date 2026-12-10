@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Noto_Sans } from "next/font/google";
 import "./globals.css";
 import { client } from "@/sanity/lib/client";
 import ScrollToTop from "@/components/ScrollToTop";
 
-const inter = Inter({
+const notoSans = Noto_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const space = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space",
+  variable: "--font-noto-sans",
+  display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,9 +35,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="id">
       <body
-        className={`${inter.variable} ${space.variable} bg-[#0B1026] text-white`}
+        className={`${notoSans.variable} orion-body`}
       >
         {children}
         <ScrollToTop />

@@ -1,3 +1,4 @@
+import ProgramAction from "@/components/program/ProgramAction";
 type WebinarCTAProps = {
   data?: {
     cta?: {
@@ -18,8 +19,8 @@ export default function WebinarCTA({ data }: WebinarCTAProps) {
   const subheading =
     cta?.subheading ??
     "Dapatkan insight langsung dari praktisi, pelajari strategi menulis yang relevan dengan industri, dan bangun personal brandingmu.";
-  const buttonLabel = cta?.buttonLabel ?? "Daftar Sekarang";
-  const buttonLink = cta?.buttonLink ?? "#";
+  const buttonLabel = "Daftar Sekarang";
+  const buttonLink = cta?.buttonLink;
 
   return (
     <section
@@ -41,14 +42,9 @@ export default function WebinarCTA({ data }: WebinarCTAProps) {
         </p>
 
         <div className="mt-10 md:mt-12">
-          <a
-            href={buttonLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-8 py-4 font-semibold text-white transition hover:scale-105"
-          >
+          <ProgramAction href={buttonLink} className="inline-flex rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-8 py-4 font-semibold text-white transition hover:scale-105">
             {buttonLabel}
-          </a>
+          </ProgramAction>
         </div>
       </div>
     </section>

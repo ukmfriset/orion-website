@@ -1,20 +1,22 @@
 import Image from "next/image";
-import { urlFor } from "@/sanity/lib/image";
+import { urlFor, type CmsImage } from "@/sanity/lib/image";
 
 type SpeakerItem = {
   name: string;
   role: string;
   description: string;
-  image: any;
+  image: CmsImage;
 };
 
 type SpeakersProps = {
+  version?: string;
   sectionTitle?: string;
   sectionDescription?: string;
   speakerList?: SpeakerItem[];
 };
 
 export default function Speakers({
+  version = "6.0",
   sectionTitle,
   sectionDescription,
   speakerList = [],
@@ -38,7 +40,7 @@ export default function Speakers({
             {sectionTitle ?? "Pemateri & Moderator"}
 
             <span className="mt-2 block bg-gradient-to-r from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
-              Webinar Nasional ORION 6.0
+              Webinar Nasional ORION {version}
             </span>
           </h2>
 
@@ -48,19 +50,21 @@ export default function Speakers({
           </p>
         </div>
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-4">
+        {speakerList.length === 0 && <p className="orion-empty mx-auto mt-8 max-w-xl">Informasi pembicara tersedia pada halaman Webinar Nasional. <a className="underline" href="/webinar">Lihat program</a></p>}
+        <div className="mt-20 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {speakerList.map((speaker, index) => (
             <div
               key={index}
               className="overflow-hidden rounded-[32px] border border-purple-500/20 bg-white/5 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-purple-400/40"
             >
               <div className="relative h-[320px] overflow-hidden">
-                <Image
+                {speaker.image?.asset ? <Image
                   src={urlFor(speaker.image).width(800).url()}
                   alt={speaker.name}
                   fill
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
                   className="object-cover transition duration-500 hover:scale-105"
-                />
+                /> : <div className="orion-avatar">{speaker.name?.slice(0, 1) || "•"}</div>}
               </div>
 
               <div className="p-8">

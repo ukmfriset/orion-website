@@ -8,7 +8,7 @@ export const essayHero = defineType({
   fields: [
     defineField({ name: "title", title: "Judul", type: "string" }),
     defineField({ name: "description", title: "Deskripsi", type: "text" }),
-    defineField({ name: "registrationLink", title: "Link Pendaftaran", type: "url" }),
+    defineField({ name: "registrationLink", title: "Link Pendaftaran", type: "url", hidden: true }),
     defineField({ name: "uploadLink", title: "Link Upload", type: "url" }),
     defineField({ name: "guidebookLink", title: "Link Buku Panduan", type: "url" }),
     defineField({ name: "category", title: "Kategori", type: "string" }),

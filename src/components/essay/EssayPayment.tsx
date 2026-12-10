@@ -13,16 +13,20 @@ type EssayPaymentProps = {
 export default function EssayPayment({ data }: EssayPaymentProps) {
   const payment = data?.payment;
 
-  const bankName = payment?.bankName ?? "Allo Bank";
-  const accountNumber = payment?.accountNumber ?? "085921637677";
-  const accountHolder = payment?.accountHolder ?? "Cici Nur Ausyah";
+  const bankName = payment?.bankName;
+  const accountNumber = payment?.accountNumber;
+  const accountHolder = payment?.accountHolder;
   const note =
     payment?.note ??
     "Setelah melakukan pembayaran silakan konfirmasi kepada panitia.";
   const confirmationLink = payment?.confirmationLink;
 
+  if (!bankName || !accountNumber || !accountHolder) return (
+    <section id="payment" className="px-6 py-16"><div className="orion-empty mx-auto max-w-4xl"><h2>Informasi pembayaran</h2><p>Detail rekening belum tersedia dari panitia. Konfirmasi melalui kontak resmi sebelum melakukan pembayaran.</p><a href="#contact" className="orion-btn orion-btn-primary">Hubungi panitia</a></div></section>
+  );
+
   return (
-    <section className="relative z-10 px-6 py-32">
+    <section id="payment" className="relative z-10 px-6 py-32">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <p className="mb-4 uppercase tracking-[0.3em] text-cyan-400">

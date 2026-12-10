@@ -14,7 +14,7 @@ type RPKContactProps = {
 };
 
 const defaultContacts: ContactPerson[] = [
-  { _key: "1", role: "Informasi Umum", name: "Nama PIC", phone: "08xxxxxxxxxx" },
+  { _key: "1", role: "Informasi Umum", name: "UKM-F RISET", phone: "085161153723" },
 ];
 
 export default function RPKContact({ data }: RPKContactProps) {

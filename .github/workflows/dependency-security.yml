@@ -1,0 +1,29 @@
+name: Dependency Security
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, release/orion-redesign]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    name: Dependency Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+      - name: Use project npm version
+        run: npm install --global npm@11.20.0 --ignore-scripts
+      - name: Audit locked dependencies
+        run: npm audit --audit-level=high

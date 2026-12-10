@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { urlFor } from "@/sanity/lib/image";
+import { urlFor, type CmsImage } from "@/sanity/lib/image";
 
 type Judge = {
   _key: string;
@@ -7,12 +7,7 @@ type Judge = {
   title?: string;
   role?: string;
   description?: string;
-  photo?: {
-    asset?: any;
-    alt?: string;
-    hotspot?: any;
-    crop?: any;
-  };
+  photo?: CmsImage;
 };
 
 type EssayJudgesProps = {
@@ -51,7 +46,7 @@ export default function EssayJudges({ data }: EssayJudgesProps) {
   const judgeList = data?.judges?.judgeList ?? defaultJudges;
 
   return (
-    <section className="relative overflow-hidden px-6 py-32">
+    <section id="judges" aria-labelledby="judges-heading" className="relative overflow-hidden px-6 py-32">
       <div className="absolute left-0 top-0 h-[600px] w-[600px] rounded-full bg-cyan-500/10 blur-[180px]" />
       <div className="absolute right-0 bottom-0 h-[600px] w-[600px] rounded-full bg-indigo-500/10 blur-[180px]" />
 
@@ -61,7 +56,7 @@ export default function EssayJudges({ data }: EssayJudgesProps) {
             Meet Our Judges
           </p>
 
-          <h2 className="text-5xl font-bold">
+          <h2 id="judges-heading" className="text-5xl font-bold">
             Dewan Juri Kompetisi
             <span className="mt-2 block bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-500 bg-clip-text text-transparent">
               National Essay Competition
@@ -75,18 +70,20 @@ export default function EssayJudges({ data }: EssayJudgesProps) {
           </p>
         </div>
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-3">
+        {judgeList.length === 0 && <p className="orion-empty mx-auto mt-8 max-w-xl">Informasi dewan juri belum tersedia.</p>}
+        <div className="mt-20 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {judgeList.map((judge) => (
             <div
               key={judge._key}
               className="overflow-hidden rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-cyan-400/30"
             >
               <div className="relative h-[380px] w-full overflow-hidden">
-                {judge.photo ? (
+                {judge.photo?.asset ? (
                   <Image
                     src={urlFor(judge.photo).width(800).url()}
-                    alt={judge.photo.alt ?? judge.title ?? "Foto Juri"}
+                    alt={judge.photo.alt || judge.title || judge.name || "Foto Juri"}
                     fill
+                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
                     className="object-cover transition duration-500 hover:scale-105"
                   />
                 ) : (
@@ -100,7 +97,7 @@ export default function EssayJudges({ data }: EssayJudgesProps) {
                 <div className="mb-6 h-1 w-20 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500" />
 
                 <h3 className="text-2xl font-bold leading-snug">
-                  {judge.title}
+                  {judge.title || judge.name}
                 </h3>
 
                 <p className="mt-4 font-medium text-cyan-400">{judge.role}</p>

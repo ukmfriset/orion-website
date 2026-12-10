@@ -75,15 +75,15 @@ export default function Timeline({
             <div className="absolute left-0 top-5 h-[2px] w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500" />
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-5">
+          <div className="orion-timeline-grid grid gap-8 md:grid-cols-2 xl:grid-cols-5">
             {items.map((item, index) => (
               <div
                 key={index}
-                className="relative text-center"
+                className="orion-timeline-item relative text-center"
               >
                 <div className="mx-auto mb-8 h-10 w-10 rounded-full border border-purple-400 bg-[#0B1026] shadow-[0_0_30px_rgba(168,85,247,0.8)]" />
 
-                <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition hover:border-purple-500/40">
+                <div className="orion-timeline-card rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition hover:border-purple-500/40">
                   <p className="text-sm uppercase tracking-wider text-purple-400">
                     {item.date}
                   </p>

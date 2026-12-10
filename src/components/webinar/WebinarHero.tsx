@@ -1,28 +1,25 @@
+import ProgramAction from "@/components/program/ProgramAction";
 import Image from "next/image";
-import { urlFor } from "@/sanity/lib/image";
+import { urlFor, type CmsImage } from "@/sanity/lib/image";
 
 type WebinarHeroProps = {
+  version?: string;
   data?: {
     hero?: {
       title?: string;
       subtitle?: string;
       description?: string;
       registrationLink?: string;
-      poster?: {
-        asset?: any;
-        alt?: string;
-        hotspot?: any;
-        crop?: any;
-      };
+      poster?: CmsImage;
     };
   };
 };
 
-export default function WebinarHero({ data }: WebinarHeroProps) {
+export default function WebinarHero({ data, version = "6.0" }: WebinarHeroProps) {
   const hero = data?.hero;
 
   return (
-    <section className="relative z-10 overflow-hidden px-6 pb-32 pt-[160px] md:pt-[200px]">
+    <section className="orion-program-hero relative z-10 overflow-hidden px-6 pb-32 pt-[160px] md:pt-[200px]">
       <div className="absolute left-0 top-0 h-[600px] w-[600px] rounded-full bg-orange-500/10 blur-[180px]" />
       <div className="absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-amber-500/10 blur-[180px]" />
 
@@ -31,7 +28,7 @@ export default function WebinarHero({ data }: WebinarHeroProps) {
           {/* LEFT */}
           <div>
             <p className="mb-4 uppercase tracking-[0.3em] text-orange-400">
-              ORION 6.0 PRESENTS
+              ORION {version} PRESENTS
             </p>
 
             <h1 className="bg-gradient-to-r from-orange-400 via-amber-300 to-rose-400 bg-clip-text text-5xl font-black text-transparent sm:text-6xl md:text-7xl">
@@ -50,37 +47,33 @@ export default function WebinarHero({ data }: WebinarHeroProps) {
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href={hero?.registrationLink ?? "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-8 py-4 font-bold text-white transition hover:scale-105"
-              >
+              <ProgramAction href={hero?.registrationLink} className="rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-8 py-4 font-bold text-white transition hover:scale-105">
                 Daftar Sekarang
-              </a>
+              </ProgramAction>
             </div>
           </div>
 
           {/* RIGHT */}
-          <div>
-            <div className="relative overflow-hidden rounded-[40px] border border-orange-500/20 bg-white/5 p-3 backdrop-blur-xl">
-              <div className="relative h-[450px] overflow-hidden rounded-[30px] md:h-[650px]">
+          <div className="orion-poster-column">
+            <div className="orion-poster-frame">
                 <Image
                   src={
-                    hero?.poster
+                    hero?.poster?.asset
                       ? urlFor(hero.poster).width(1200).url()
                       : "/images/poster/poster-webinar.webp"
                   }
                   alt={hero?.poster?.alt ?? "Poster Webinar Nasional"}
-                  fill
+                  width={1200}
+                  height={1500}
                   priority
-                  className="object-cover"
+                  className="orion-poster-image"
+                  sizes="(max-width: 1024px) 90vw, 45vw"
                 />
-              </div>
             </div>
           </div>
         </div>
       </div>
+      <div className="program-campus-landscape" aria-hidden="true" />
     </section>
   );
 }

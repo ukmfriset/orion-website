@@ -1,3 +1,7 @@
+export const dynamic = "force-dynamic";
+
+import { essayJudgesQuery } from "@/lib/essay-judges-query";
+import { registrationUrl } from "@/lib/registration-url.mjs";
 import ProgramNavbar from "@/components/program/ProgramNavbar";
 import EssayHero from "@/components/essay/EssayHero";
 import EssayInfo from "@/components/essay/EssayInfo";
@@ -11,32 +15,42 @@ import EssayCTA from "@/components/essay/EssayCTA";
 import Footer from "@/components/Footer";
 
 import { client } from "@/sanity/lib/client";
+import { getSiteSettings } from "@/lib/site-settings";
+import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
-async function getSiteSettings() {
-  return await client.fetch(`*[_type == "siteSettings"][0]{
-    version
-  }`);
+export async function generateMetadata() {
+  const settings = await getSiteSettings();
+  return pageMetadata("essay", settings?.version);
 }
 
 async function getEssayPage() {
-  return await client.fetch(`*[_type == "essay"][0]`);
+  const data = await client.withConfig({ useCdn: false }).fetch(`{
+    "hero": coalesce(*[_type == "essayHero"][0], *[_type == "essay"][0].hero),
+    "info": coalesce(*[_type == "essayInfo"][0], *[_type == "essay"][0].info),
+    "judges": ${essayJudgesQuery},
+    "reward": coalesce(*[_type == "essayReward"][0], *[_type == "essay"][0].reward),
+    "payment": coalesce(*[_type == "essayPayment"][0], *[_type == "essay"][0].payment),
+    "upload": coalesce(*[_type == "essayUpload"][0], *[_type == "essay"][0].upload),
+    "contact": coalesce(*[_type == "essayContact"][0], *[_type == "essay"][0].contact),
+    "cta": coalesce(*[_type == "essayCta"][0], *[_type == "essay"][0].cta),
+    "timeline": *[_type == "essay"][0].timeline,
+    "registrationLink": *[_type == "essayLinks"][0].essayRegistrationLink
+  }`, {}, { cache: "no-store" });
+  const registrationLink = registrationUrl(data?.registrationLink);
+  return { ...data, hero: { ...data?.hero, registrationLink }, cta: { ...data?.cta, buttonLink: registrationLink } };
 }
 
 export default async function EssayCompetitionPage() {
-  const settings = await getSiteSettings();
-  const essay = await getEssayPage();
+  const [settings, essay] = await Promise.all([getSiteSettings(), getEssayPage()]);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#07111F] text-white">
+    <>
+      <JsonLd route="essay" version={settings?.version} />
       <ProgramNavbar theme="essay" version={settings?.version ?? "6.0"} ctaLink={essay?.hero?.registrationLink} />
+      <main id="main-content" tabIndex={-1} className="orion-public orion-essay">
 
-      <div className="absolute left-0 top-0 h-[800px] w-[800px] rounded-full bg-cyan-500/10 blur-[220px]" />
-
-      <div className="absolute right-0 top-[30%] h-[700px] w-[700px] rounded-full bg-blue-500/10 blur-[220px]" />
-
-      <div className="absolute left-[20%] bottom-0 h-[700px] w-[700px] rounded-full bg-indigo-500/10 blur-[220px]" />
-
-      <EssayHero data={essay} />
+      <EssayHero data={essay} version={settings?.version ?? "6.0"} />
 
       <EssayInfo data={essay} />
 
@@ -50,11 +64,12 @@ export default async function EssayCompetitionPage() {
 
       <EssayUpload data={essay} />
 
-      <EssayContact data={essay} />
+      <div id="contact"><EssayContact data={essay} /></div>
 
       <EssayCTA data={essay} />
 
-      <Footer />
-    </main>
+      <Footer version={settings?.version} taglineLine1={settings?.taglineLine1} taglineLine2={settings?.taglineLine2} copyrightYear={settings?.copyrightYear} />
+      </main>
+    </>
   );
 }

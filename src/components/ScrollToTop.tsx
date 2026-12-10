@@ -21,21 +21,22 @@ export default function ScrollToTop() {
       setVisible(window.scrollY > 400);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
-  if (!visible) return null;
+  if (!visible || (pathname === "/admin" || pathname.startsWith("/admin/"))) return null;
 
   return (
     <button
       onClick={scrollToTop}
-      aria-label="Scroll to top"
-      className={`fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r ${gradient} text-white shadow-lg transition hover:scale-110`}
+      aria-label="Kembali ke atas"
+      className={`fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r ${gradient} text-white shadow-lg transition hover:scale-110`}
     >
       ↑
     </button>

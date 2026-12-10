@@ -11,7 +11,7 @@ export const rpkHero = defineType({
     defineField({ name: "date", title: "Tanggal", type: "string", description: "Contoh: 6 Juni 2026" }),
     defineField({ name: "time", title: "Waktu", type: "string", description: "Contoh: 08.00 WIB - Selesai" }),
     defineField({ name: "location", title: "Lokasi", type: "string", description: "Contoh: RKB E-303" }),
-    defineField({ name: "registrationLink", title: "Link Pendaftaran", type: "url" }),
+    defineField({ name: "registrationLink", title: "Link Pendaftaran", type: "url", hidden: true }),
     defineField({
       name: "poster",
       title: "Poster",

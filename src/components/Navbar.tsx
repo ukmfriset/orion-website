@@ -1,48 +1,21 @@
 "use client";
+import { useState } from "react";
+import Link from "next/link";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
-const menus = [
-  "About",
-  "Events",
-  "Timeline",
-  "Speakers",
-  "Gallery",
-  "Sponsors",
-  "Winners",
-];
-
-type NavbarProps = {
-  version?: string;
-};
-
-export default function Navbar({ version = "6.0" }: NavbarProps) {
+const menus = [["Tentang", "about"], ["Program", "events"], ["Timeline", "timeline"], ["Juri", "judges"], ["Pembicara", "speakers"], ["Galeri", "gallery"], ["Pemenang", "winners"], ["Sponsor", "sponsors"]];
+export default function Navbar({ version = "6.0" }: { version?: string }) {
+  const [open, setOpen] = useState(false);
   return (
-    <header className="fixed top-0 z-50 w-full px-4 py-4">
-      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-[#111936]/80 px-6 py-4 backdrop-blur-xl">
-        <div>
-          <h1 className="font-bold tracking-wider text-white">
-            ORION {version}
-          </h1>
-        </div>
-
-        <nav className="hidden gap-8 md:flex">
-          {menus.map((menu) => (
-            <a
-              key={menu}
-              href={`#${menu.toLowerCase()}`}
-              className="text-sm text-gray-300 transition hover:text-white"
-            >
-              {menu}
-            </a>
-          ))}
-        </nav>
-
-        <a
-          href="#events"
-          className="rounded-full bg-purple-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-purple-500"
-        >
-          🎯 Join The Journey
-        </a>
+    <header className="orion-nav">
+      <a className="orion-skip" href="#main-content">Lewati navigasi</a>
+      <div className="orion-nav-inner">
+        <Link className="orion-brand" href="/" aria-label="ORION Beranda"><span aria-hidden="true">✦</span> ORION <small className="orion-edition">{version}</small></Link>
+        <nav className="orion-nav-desktop" aria-label="Navigasi utama">{menus.map(([label,id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+        <a className="orion-btn orion-btn-primary orion-nav-cta" href="#events">Lihat program <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <button className="orion-menu-toggle" type="button" aria-expanded={open} aria-controls="orion-mobile-menu" aria-label={open ? "Tutup menu" : "Buka menu"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
+      {open && <nav id="orion-mobile-menu" className="orion-nav-mobile" aria-label="Navigasi seluler">{menus.map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}</nav>}
     </header>
   );
 }

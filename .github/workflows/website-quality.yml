@@ -1,0 +1,40 @@
+name: Website Quality
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, release/orion-redesign]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Website Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+      NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
+      NEXT_PUBLIC_SANITY_API_VERSION: ${{ vars.NEXT_PUBLIC_SANITY_API_VERSION }}
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - name: Use project npm version
+        run: npm install --global npm@11.20.0 --ignore-scripts
+      - name: Validate public Sanity configuration
+        run: |
+          test -n "$NEXT_PUBLIC_SANITY_PROJECT_ID" || { echo 'Missing NEXT_PUBLIC_SANITY_PROJECT_ID repository variable'; exit 1; }
+          test -n "$NEXT_PUBLIC_SANITY_DATASET" || { echo 'Missing NEXT_PUBLIC_SANITY_DATASET repository variable'; exit 1; }
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Typecheck, lint, tests and production build
+        run: npm run check

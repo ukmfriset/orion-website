@@ -8,3 +8,6 @@ const builder = createImageUrlBuilder({ projectId, dataset })
 export const urlFor = (source: SanityImageSource) => {
   return builder.image(source)
 }
+
+// CMS image objects retain Sanity asset references, crop, hotspot and alt text.
+export type CmsImage = Extract<SanityImageSource, { asset?: unknown }> & { alt?: string }

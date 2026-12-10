@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import {
   FaInstagram,
   FaTiktok,
@@ -23,34 +20,40 @@ type FooterProps = {
 const socialLinks = [
   {
     icon: FaInstagram,
-    label: "@ukmfriset",
+    label: "Instagram UKM-F RISET",
     href: "https://www.instagram.com/ukmfriset",
   },
   {
     icon: FaXTwitter,
-    label: "@ukmfriset",
+    label: "X UKM-F RISET",
     href: "https://www.x.com/ukmfriset",
   },
   {
     icon: FaTiktok,
-    label: "@ukmfriset",
+    label: "TikTok UKM-F RISET",
     href: "https://www.tiktok.com/@ukmfriset",
   },
   {
     icon: FaYoutube,
-    label: "@ukmfriset",
+    label: "YouTube UKM-F RISET",
     href: "https://www.youtube.com/@ukmfriset",
   },
   {
     icon: FaFacebook,
-    label: "UKMF Riset FISIB UTM",
+    label: "Facebook UKM-F RISET",
     href: "https://www.facebook.com/ukmfriset",
   },
   {
     icon: FaLinkedin,
-    label: "UKMF Riset FISIB UTM",
+    label: "LinkedIn UKM-F RISET",
     href: "https://www.linkedin.com/company/ukmfriset",
   },
+];
+
+const programLinks = [
+  { label: "Essay Competition", href: "/essay-competition" },
+  { label: "Webinar Nasional", href: "/webinar" },
+  { label: "Riset Pulang Kampus", href: "/riset-pulang-kampus" },
 ];
 
 export default function Footer({
@@ -59,138 +62,68 @@ export default function Footer({
   taglineLine2 = "Shine Brighter",
   copyrightYear = "2026",
 }: FooterProps) {
-  const pathname = usePathname();
-
-  const theme =
-    pathname === "/essay-competition"
-      ? {
-          glow1: "bg-cyan-500/10",
-          glow2: "bg-blue-500/10",
-          accent: "text-cyan-400",
-          gradient: "from-cyan-400 via-blue-400 to-indigo-500",
-        }
-      : pathname === "/webinar"
-      ? {
-          glow1: "bg-orange-500/10",
-          glow2: "bg-rose-500/10",
-          accent: "text-orange-400",
-          gradient: "from-orange-400 via-amber-400 to-rose-500",
-        }
-      : pathname === "/riset-pulang-kampus"
-      ? {
-          glow1: "bg-emerald-500/10",
-          glow2: "bg-cyan-500/10",
-          accent: "text-emerald-400",
-          gradient: "from-emerald-400 via-cyan-400 to-blue-400",
-        }
-      : {
-          glow1: "bg-purple-500/10",
-          glow2: "bg-cyan-500/10",
-          accent: "text-purple-400",
-          gradient: "from-purple-400 via-fuchsia-400 to-cyan-400",
-        };
-
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 px-6 py-24">
-      <div
-        className={`absolute left-0 top-0 h-[600px] w-[600px] rounded-full ${theme.glow1} blur-[180px]`}
-      />
-      <div
-        className={`absolute right-0 bottom-0 h-[600px] w-[600px] rounded-full ${theme.glow2} blur-[180px]`}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="grid gap-16 lg:grid-cols-4">
-          <div>
+    <footer className="orion-compact-footer">
+      <div className="orion-footer-inner">
+        <h2 className="sr-only">Informasi dan tautan ORION</h2>
+        <div className="orion-footer-grid">
+          <div className="orion-footer-brand">
+          <a
+            href="https://ukmfriset.or.id/"
+            className="orion-footer-logo"
+            aria-label="Website UKM-F RISET FISIB UTM"
+          >
             <Image
               src="/images/sponsors/semangat-berkarya.png"
-              alt="UKMF RISET"
+              alt="Logo UKM-F RISET"
               width={350}
               height={350}
-              priority
               className="object-contain"
             />
-
-            <h3 className="mt-10 text-3xl font-bold">
-              UKM-F RISET FISIB UTM
-            </h3>
-
-            <p className="mt-8 leading-relaxed text-gray-400">
-              Unit Kegiatan Mahasiswa Fakultas Riset Fakultas Ilmu Sosial dan
-              Ilmu Budaya Universitas Trunojoyo Madura.
-            </p>
+          </a>
+          <p>ORION (On Birthday RISET Goes On) merupakan acara tahunan peringatan HUT UKM-F RISET yang mewadahi kolaborasi, inovasi, dan pengembangan potensi generasi muda melalui kegiatan akademik dan nonakademik.</p>
           </div>
-
-          <div>
-            <h4 className="mb-8 text-2xl font-bold">Kontak</h4>
-
-            <div className="space-y-5">
-              <a
-                href="https://wa.me/6285161153723"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-gray-300 transition hover:text-white"
-              >
-                <FaWhatsapp />
-                <span>+62 851-6115-3723</span>
-              </a>
-
-              <a
-                href="mailto:halo@ukmfriset.or.id"
-                className="flex items-center gap-3 text-gray-300 transition hover:text-white"
-              >
-                <MdEmail />
-                <span>halo@ukmfriset.or.id</span>
-              </a>
-            </div>
+          <div className="orion-footer-group">
+            <h3>Kontak</h3>
+            <a href="https://wa.me/6285161153723" target="_blank" rel="noopener noreferrer">
+              <FaWhatsapp aria-hidden="true" /> +62 851-6115-3723
+            </a>
+            <a href="mailto:halo@ukmfriset.or.id">
+              <MdEmail aria-hidden="true" /> halo@ukmfriset.or.id
+            </a>
           </div>
-
-          <div>
-            <h4 className="mb-8 text-2xl font-bold">Sekretariat</h4>
-
-            <p className="leading-relaxed text-gray-400">
+          <div className="orion-footer-group">
+            <h3>Sekretariat</h3>
+            <p>
               Sekretariat Bersama FISIB UTM
               <br />
               Jl. Raya Telang PO BOX 2
               <br />
-              Kamal – Bangkalan
-              <br />
-              Jawa Timur
+              Kamal – Bangkalan, Jawa Timur
             </p>
           </div>
-
-          <div>
-            <h4 className="mb-8 text-2xl font-bold">Media Sosial</h4>
-
-            <div className="space-y-5">
+          <div className="orion-footer-group orion-footer-programs">
+            <h3>Program ORION</h3>
+            {programLinks.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <div className="orion-footer-group">
+            <h3>Media Sosial</h3>
+            <div className="orion-footer-social">
               {socialLinks.map(({ icon: Icon, label, href }) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 text-gray-300 transition hover:text-white"
-                >
-                  <Icon />
-                  <span>{label}</span>
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                  <Icon aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
         </div>
-
-        <div className="mt-20 border-t border-white/10 pt-10 text-center">
-          <h4
-            className={`bg-gradient-to-r ${theme.gradient} bg-clip-text text-3xl font-bold text-transparent`}
-          >
-            {taglineLine1}
-            <br />
-            {taglineLine2}
-          </h4>
-
-          <p className="mt-6 text-gray-500">
-            © {copyrightYear} ORION {version} • Departemen Komunikasi dan Informasi • UKM-F RISET FISIB UTM
-          </p>
+        <div className="orion-footer-bottom">
+          <p className="orion-footer-tagline">{[taglineLine1, taglineLine2].filter(Boolean).join(" ")}</p>
+          <p>© {copyrightYear} ORION {version} • Departemen Komunikasi dan Informasi</p>
         </div>
       </div>
     </footer>

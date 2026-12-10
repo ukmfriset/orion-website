@@ -1,191 +1,25 @@
-﻿"use client";
-
+"use client";
 import { useState } from "react";
 import Link from "next/link";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { eventLink } from "@/lib/event-link.mjs";
 
-type ProgramNavbarProps = {
-  theme: "essay" | "webinar" | "rpk";
-  version?: string;
-  ctaLink?: string;
-};
+type ProgramNavbarProps = { theme: "essay" | "webinar" | "rpk"; version?: string; ctaLink?: string };
+const programs = [{ key: "essay", label: "Essay Competition", href: "/essay-competition" }, { key: "webinar", label: "Webinar Nasional", href: "/webinar" }, { key: "rpk", label: "Riset Pulang Kampus", href: "/riset-pulang-kampus" }] as const;
 
-export default function ProgramNavbar({
-  theme,
-  version = "6.0",
-  ctaLink,
-}: ProgramNavbarProps) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const config = {
-    essay: {
-      cta: "Daftar Essay",
-      defaultCtaLink: "#payment",
-      button:
-        "bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500",
-      navbar:
-        "bg-gradient-to-r from-cyan-950/90 via-blue-950/90 to-indigo-950/90 border-cyan-500/20",
-    },
-    webinar: {
-      cta: "Daftar Webinar",
-      defaultCtaLink: "#",
-      button:
-        "bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400",
-      navbar:
-        "bg-gradient-to-r from-orange-950/90 via-amber-950/90 to-rose-950/90 border-orange-500/20",
-    },
-    rpk: {
-      cta: "Daftar RPK",
-      defaultCtaLink: "#",
-      button:
-        "bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400",
-      navbar:
-        "bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-lime-950/90 border-emerald-500/20",
-    },
-  };
-
-  const current = config[theme];
-  const resolvedCtaLink = ctaLink ?? current.defaultCtaLink;
-
-  return (
-    <header className="fixed top-0 z-50 w-full px-4 py-4">
-      <div
-        className={`mx-auto max-w-7xl rounded-full border backdrop-blur-xl ${current.navbar}`}
-      >
-        {/* Desktop */}
-        <div className="hidden items-center justify-between px-6 py-4 md:flex">
-          <Link href="/" className="font-bold tracking-wider text-white">
-            ORION {version}
-          </Link>
-
-          <nav className="flex items-center gap-8">
-            <Link
-              href="/essay-competition"
-              className={`text-sm transition ${
-                theme === "essay"
-                  ? "font-semibold text-white"
-                  : "text-gray-300 hover:text-white"
-              }`}
-            >
-              Essay Competition
-            </Link>
-
-            <Link
-              href="/webinar"
-              className={`text-sm transition ${
-                theme === "webinar"
-                  ? "font-semibold text-white"
-                  : "text-gray-300 hover:text-white"
-              }`}
-            >
-              Webinar Nasional
-            </Link>
-
-            <Link
-              href="/riset-pulang-kampus"
-              className={`text-sm transition ${
-                theme === "rpk"
-                  ? "font-semibold text-white"
-                  : "text-gray-300 hover:text-white"
-              }`}
-            >
-              Riset Pulang Kampus
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300 transition hover:bg-white/10 hover:text-white"
-            >
-              Home
-            </Link>
-
-            <a
-              href={resolvedCtaLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`rounded-full px-5 py-2 text-sm font-semibold text-white transition hover:scale-105 ${current.button}`}
-            >
-              {current.cta}
-            </a>
-          </div>
-        </div>
-
-        {/* Mobile */}
-        <div className="md:hidden">
-          <div className="flex items-center justify-between px-5 py-4">
-            <Link href="/" className="font-bold tracking-wider text-white">
-              ORION {version}
-            </Link>
-
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="flex flex-col gap-1.5"
-            >
-              <span className="h-0.5 w-6 bg-white"></span>
-              <span className="h-0.5 w-6 bg-white"></span>
-              <span className="h-0.5 w-6 bg-white"></span>
-            </button>
-          </div>
-
-          {isOpen && (
-            <div className="border-t border-white/10 px-5 py-5">
-              <nav className="flex flex-col gap-4 text-center">
-                <Link
-                  href="/essay-competition"
-                  className={`${
-                    theme === "essay"
-                      ? "font-semibold text-white"
-                      : "text-gray-300"
-                  }`}
-                >
-                  Essay Competition
-                </Link>
-
-                <Link
-                  href="/webinar"
-                  className={`${
-                    theme === "webinar"
-                      ? "font-semibold text-white"
-                      : "text-gray-300"
-                  }`}
-                >
-                  Webinar Nasional
-                </Link>
-
-                <Link
-                  href="/riset-pulang-kampus"
-                  className={`${
-                    theme === "rpk"
-                      ? "font-semibold text-white"
-                      : "text-gray-300"
-                  }`}
-                >
-                  Riset Pulang Kampus
-                </Link>
-
-                <div className="mt-4 flex flex-col gap-3">
-                  <Link
-                    href="/"
-                    className="rounded-full border border-white/10 px-4 py-3 text-center text-gray-300"
-                  >
-                    Home
-                  </Link>
-
-                  <a
-                    href={resolvedCtaLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`rounded-full px-4 py-3 text-center font-semibold text-white ${current.button}`}
-                  >
-                    {current.cta}
-                  </a>
-                </div>
-              </nav>
-            </div>
-          )}
-        </div>
-      </div>
-    </header>
-  );
+export default function ProgramNavbar({ theme, version = "6.0", ctaLink }: ProgramNavbarProps) {
+  const [open, setOpen] = useState(false);
+  const registration = eventLink(ctaLink);
+  const external = /^https?:\/\//i.test(registration ?? "");
+  const label = "Daftar Sekarang";
+  return <header className={`orion-nav orion-program-header orion-${theme}`}>
+    <a className="orion-skip" href="#main-content">Lewati navigasi</a>
+    <div className="orion-nav-inner">
+      <Link className="orion-brand" href="/"><span aria-hidden="true">✦</span> ORION <small className="orion-edition">{version}</small></Link>
+      <nav className="orion-nav-desktop" aria-label="Navigasi program"><Link href="/">Beranda</Link>{programs.map(p => <Link key={p.key} href={p.href} aria-current={theme === p.key ? "page" : undefined}>{p.label}</Link>)}</nav>
+      {registration ? <a className="orion-btn orion-btn-primary orion-nav-cta" href={registration} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>{label}<ArrowUpRight size={16} aria-hidden="true" /></a> : <button type="button" disabled title="Tautan pendaftaran belum tersedia" className="orion-btn orion-btn-primary orion-nav-cta orion-registration-disabled">{label}</button>}
+      <button className="orion-menu-toggle" type="button" aria-expanded={open} aria-controls="program-mobile-menu" aria-label={open ? "Tutup menu" : "Buka menu"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+    </div>
+    {open && <nav id="program-mobile-menu" className="orion-nav-mobile" aria-label="Navigasi program seluler"><Link href="/" onClick={() => setOpen(false)}>Beranda</Link>{programs.map(p => <Link key={p.key} href={p.href} aria-current={theme === p.key ? "page" : undefined} onClick={() => setOpen(false)}>{p.label}</Link>)}{registration ? <a href={registration} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={() => setOpen(false)}>{label}</a> : <button type="button" disabled className="orion-btn orion-btn-primary orion-registration-disabled" title="Tautan pendaftaran belum tersedia">{label}</button>}</nav>}
+  </header>;
 }

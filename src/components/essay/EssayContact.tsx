@@ -26,6 +26,7 @@ export default function EssayContact({ data }: EssayContactProps) {
 
   return (
     <section className="relative z-10 px-6 py-32">
+      <h2 className="sr-only">Kontak panitia kompetisi esai</h2>
       <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
         {contacts.map((cp) => {
           const waLink = cp.whatsapp

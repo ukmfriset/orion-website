@@ -1,13 +1,7 @@
 import Image from "next/image";
-import { urlFor } from "@/sanity/lib/image";
+import { urlFor, type CmsImage } from "@/sanity/lib/image";
 
-type GalleryImage = {
-  _key: string;
-  asset?: any;
-  alt?: string;
-  hotspot?: any;
-  crop?: any;
-};
+type GalleryImage = CmsImage & { _key: string };
 
 type RPKGalleryProps = {
   data?: {
@@ -25,7 +19,7 @@ const defaultImages = [
 ];
 
 export default function RPKGallery({ data }: RPKGalleryProps) {
-  const sanityImages = data?.gallery?.images;
+  const sanityImages = (data?.gallery?.images ?? []).filter(image => image?.asset);
   const hasSanityImages = sanityImages && sanityImages.length > 0;
 
   return (
@@ -58,6 +52,7 @@ export default function RPKGallery({ data }: RPKGalleryProps) {
                       src={urlFor(image).width(600).url()}
                       alt={image.alt ?? `RPK Gallery ${index + 1}`}
                       fill
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
                       className="object-cover transition duration-500 group-hover:scale-110"
                     />
                   </div>
@@ -74,6 +69,7 @@ export default function RPKGallery({ data }: RPKGalleryProps) {
                       src={src}
                       alt={`RPK Gallery ${index + 1}`}
                       fill
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
                       className="object-cover transition duration-500 group-hover:scale-110"
                     />
                   </div>

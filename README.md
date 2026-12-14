@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ORION — On Birthday RISET Goes On
 
-## Getting Started
+**Let's Collaborate and Shine Brighter.**
 
-First, run the development server:
+ORION merupakan acara tahunan peringatan hari ulang tahun UKM-F RISET FISIB Universitas Trunojoyo Madura yang menjadi ruang kolaborasi, inovasi, dan pengembangan potensi generasi muda melalui berbagai kegiatan akademik dan nonakademik.
+
+Website ini dikembangkan sebagai pusat informasi, pendaftaran, publikasi kegiatan, dan dokumentasi perjalanan ORION.
+
+[![Website](https://img.shields.io/badge/Website-ORION-6366F1)](https://orion.ukmfriset.or.id) ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white) ![Sanity](https://img.shields.io/badge/Sanity-CMS-F03E2F?logo=sanity&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
+## Program Utama
+
+| Program | Deskripsi |
+| --- | --- |
+| Essay Competition | Kompetisi esai dengan informasi ketentuan peserta, jadwal, dewan juri, penghargaan, pendaftaran, dan pengumpulan karya. |
+| Webinar Nasional | Ruang berbagi pengetahuan bersama narasumber melalui kegiatan webinar, diskusi, dan pengembangan wawasan. |
+| Riset Pulang Kampus | Ruang silaturahmi, berbagi pengalaman, dan mempererat hubungan keluarga besar UKM-F RISET. |
+
+## Fitur Website
+
+- Landing page dengan informasi lengkap mengenai ORION.
+- Halaman khusus untuk setiap program kegiatan.
+- Informasi pendaftaran, pembayaran, panduan, dan pengumpulan karya.
+- Profil dewan juri, narasumber, dan moderator.
+- Timeline kegiatan dan informasi penghargaan.
+- Galeri dokumentasi dan publikasi pemenang.
+- Informasi sponsor dan pendukung kegiatan.
+- Pengelolaan konten melalui Sanity Studio.
+
+## Apa yang Menarik?
+
+- **Playful Academic Design** — perpaduan desain festival akademik yang modern, kreatif, dan responsif.
+- **Identitas visual setiap program** — biru untuk Essay Competition, terakota untuk Webinar Nasional, dan hijau untuk Riset Pulang Kampus.
+- **Dynamic Event Management** — informasi edisi, program, pendaftaran, narasumber, dan berbagai konten kegiatan dapat diperbarui melalui CMS.
+- **Reusable Architecture** — komponen modular yang mempermudah pengembangan ORION pada edisi berikutnya.
+- **Responsive & Accessible** — navigasi mobile, fokus keyboard, dan dukungan reduced motion.
+- **SEO Terstruktur** — metadata, canonical URL, Open Graph, sitemap, robots.txt, dan JSON-LD.
+- **Quality Assurance** — TypeScript, ESLint, automated testing, production build, dan dependency security audit.
+
+## Teknologi
+
+| Teknologi | Kegunaan |
+| --- | --- |
+| Next.js | Framework dan App Router |
+| React | Komponen antarmuka |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling dan responsive design |
+| Sanity CMS | Pengelolaan konten |
+| Noto Sans | Tipografi website |
+| Lucide & React Icons | Ikon antarmuka |
+| GitHub Actions | Continuous Integration |
+| Vercel | Hosting dan deployment |
+
+## Ekosistem Digital UKM-F RISET
+
+ORION merupakan bagian dari ekosistem digital UKM-F RISET yang dikembangkan untuk mendukung publikasi, kegiatan, dan pengembangan organisasi.
+
+- [UKM-F RISET — Official Website](https://ukmfriset.or.id)
+- [ORION — Official Event Website](https://orion.ukmfriset.or.id)
+
+## Pengembangan Lokal
+
+Gunakan Node.js dan npm sesuai versi yang ditentukan dalam konfigurasi project.
+
+Instal dependency:
+
+```bash
+npm ci
+```
+
+Buat file `.env.local` dan sesuaikan konfigurasi Sanity:
+
+```env
+NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2026-06-09
+```
+
+Jalankan development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Website: http://localhost:3000
+- Sanity Studio: http://localhost:3000/admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Jangan menyertakan kredensial atau token rahasia dalam repository.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Quality Assurance
 
-## Learn More
+```bash
+npm run check
+npm run audit:deps
+```
 
-To learn more about Next.js, take a look at the following resources:
+Pengembangan dilakukan melalui feature branch dan Pull Request dengan pemeriksaan Website Quality, Dependency Security, serta Vercel Preview sebelum digabungkan ke branch `main`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Lisensi
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Source code website ini dilisensikan di bawah [MIT License](./LICENSE).
 
-## Deploy on Vercel
+Sebagai bagian dari semangat berbagi ilmu, siapa pun dipersilakan mempelajari, menggunakan, dan mengembangkan source code ini sebagai referensi, inspirasi, dan benchmark pengembangan website.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Lisensi ini tidak mencakup logo, identitas organisasi, foto dokumentasi, materi perlombaan, karya peserta, konten publikasi, maupun aset milik pihak ketiga.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copyright © 2026 UKM-F RISET FISIB UTM.
+
+Semoga setiap baris kode yang kami bagikan dapat memberikan manfaat dan menginspirasi lebih banyak karya.
+
+---
+
+Dikembangkan untuk UKM-F RISET FISIB Universitas Trunojoyo Madura.
+
+**Departemen Komunikasi dan Informasi**
+
+**Made with Love — #SemangatBerkarya**
